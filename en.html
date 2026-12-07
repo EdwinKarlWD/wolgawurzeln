@@ -324,6 +324,7 @@
         <label>Village or region <small>if known</small><input name="ort" type="text" autocomplete="off"></label>
         <label class="full">Your question<textarea name="anliegen" rows="4" maxlength="2000"></textarea></label>
         <label class="check full req-a9"><input type="checkbox" name="einwilligung" value="ja"><span>I expressly consent to information on the religion and origin of my family, including living relatives, being processed for my request and my order. I can withdraw this consent at any time. <a href="datenschutz.html#recherche-konfession" target="_blank" rel="noopener">Details (in German)</a></span></label>
+        <label class="check full req-bw"><input type="checkbox" name="bewertung" value="ja" data-fassung="bw1-anfrage"><span>Yes, after my request or a later delivery I would like to receive one email giving me the chance to review Wolgawurzeln honestly. <small class="bw-klein">This helps us improve. The email may also come from Trustpilot, in which case Trustpilot receives your name, email address and reference number. You can withdraw this at any time.</small></span></label>
         <input class="fz-hp" type="text" name="firma" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="req-err" role="alert" hidden></p>
         <button class="btn" type="submit">Send request</button>
@@ -400,13 +401,14 @@
       <label class="zw"><input type="radio" name="order-zahl" value="karte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M2.5 5.5h19v13h-19Z"/><path d="M2.5 9.5h19M6 15h4"/></svg><span><b>Card and other methods</b><small>On the secure Stripe payment page.</small></span></label>
     </fieldset>
     <label class="check ck ck-s"><input type="checkbox" id="chk-waiver"><span class="ck-txt"><b>Start right away.</b> <span class="ck-w">I expressly request that research begins before the withdrawal period ends. I know that my right of withdrawal expires once the service has been fully performed.</span></span></label>
+    <label class="check ck ck-s check-bw"><input type="checkbox" id="chk-bw" data-fassung="bw1-bestellung"><span class="ck-txt">Yes, after delivery I would like to receive one email giving me the chance to review Wolgawurzeln honestly. <small class="bw-klein">This helps us improve. The email may also come from Trustpilot, in which case Trustpilot receives your name, email address and order number. You can withdraw this at any time.</small></span></label>
     <div class="dlg-rec" id="order-rec" aria-live="polite"></div>
     <p class="dlg-for"><span id="order-for"></span><button type="button" class="dlg-edit" id="order-back">Change</button></p>
     <div class="dlg-pay">
       <a id="order-pay" class="btn btn-seal" role="button" aria-disabled="true">Order with obligation to pay</a>
     </div>
     <p class="dlg-hint off" id="order-hint" aria-live="polite"></p>
-    <p class="dlg-foot">Our <a href="agb.html" target="_blank" rel="noopener">terms</a> apply. Information on the <a href="widerruf.html" target="_blank" rel="noopener">right of withdrawal</a> and on <a href="datenschutz.html" target="_blank" rel="noopener">privacy</a>. The legal texts are in German. After delivery we will ask you by email for a review. You can object to this at any time, with no costs other than the transmission costs at basic rates.</p>
+    <p class="dlg-foot">Our <a href="agb.html" target="_blank" rel="noopener">terms</a> apply. Information on the <a href="widerruf.html" target="_blank" rel="noopener">right of withdrawal</a> and on <a href="datenschutz.html" target="_blank" rel="noopener">privacy</a>. The legal texts are in German.</p>
     <figure class="gw gw-row"><a href="img/gewaehrleistung-de.jpg" target="_blank" rel="noopener"><img src="img/gewaehrleistung-de-300.jpg" width="150" height="212" alt="Note on the statutory warranty, open to enlarge" loading="lazy" decoding="async"></a><figcaption>Statutory warranty for the printed photo book. <a href="img/gewaehrleistung-de.jpg" target="_blank" rel="noopener">Enlarge note</a></figcaption></figure>
     </div>
     </div>

@@ -335,6 +335,7 @@
         <label>Место происхождения или регион <small>если известно</small><input name="ort" type="text" autocomplete="off"></label>
         <label class="full">Ваш вопрос<textarea name="anliegen" rows="4" maxlength="2000"></textarea></label>
         <label class="check full req-a9"><input type="checkbox" name="einwilligung" value="ja"><span>Я прямо даю согласие на обработку сведений о вероисповедании и происхождении моей семьи, в том числе о ныне живущих родственниках, для моего запроса и моего заказа. Я могу в любое время отозвать это согласие. <a href="datenschutz.html#recherche-konfession" target="_blank" rel="noopener">Подробнее (на немецком)</a></span></label>
+        <label class="check full req-bw"><input type="checkbox" name="bewertung" value="ja" data-fassung="bw1-anfrage"><span>Да, после моего запроса или последующего выполнения заказа я хочу один раз получить письмо с возможностью честно оценить Wolgawurzeln. <small class="bw-klein">Это помогает нам становиться лучше. Письмо может прийти и от Trustpilot, для этого Trustpilot получит имя, адрес электронной почты и номер обращения. Согласие можно отозвать в любое время.</small></span></label>
         <input class="fz-hp" type="text" name="firma" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="req-err" role="alert" hidden></p>
         <button class="btn" type="submit">Отправить запрос</button>
@@ -411,13 +412,14 @@
       <label class="zw"><input type="radio" name="order-zahl" value="karte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M2.5 5.5h19v13h-19Z"/><path d="M2.5 9.5h19M6 15h4"/></svg><span><b>Карта, Klarna и другие способы</b><small>На защищённой платёжной странице Stripe.</small></span></label>
     </fieldset>
     <label class="check ck ck-s"><input type="checkbox" id="chk-waiver"><span class="ck-txt"><b>Начать сразу.</b> <span class="ck-w">Я прямо требую, чтобы исследование началось до истечения срока на отказ от договора. Мне известно, что моё право на отказ прекращается, как только услуга оказана полностью.</span></span></label>
+    <label class="check ck ck-s check-bw"><input type="checkbox" id="chk-bw" data-fassung="bw1-bestellung"><span class="ck-txt">Да, после выполнения заказа я хочу один раз получить письмо с возможностью честно оценить Wolgawurzeln. <small class="bw-klein">Это помогает нам становиться лучше. Письмо может прийти и от Trustpilot, для этого Trustpilot получит имя, адрес электронной почты и номер заказа. Согласие можно отозвать в любое время.</small></span></label>
     <div class="dlg-rec" id="order-rec" aria-live="polite"></div>
     <p class="dlg-for"><span id="order-for"></span><button type="button" class="dlg-edit" id="order-back">Изменить</button></p>
     <div class="dlg-pay">
       <a id="order-pay" class="btn btn-seal" role="button" aria-disabled="true">Заказать с обязательством оплаты</a>
     </div>
     <p class="dlg-hint off" id="order-hint" aria-live="polite"></p>
-    <p class="dlg-foot">Действуют наши <a href="agb.html" target="_blank" rel="noopener">условия (AGB)</a>. Информация о <a href="widerruf.html" target="_blank" rel="noopener">праве на отказ</a> и о <a href="datenschutz.html" target="_blank" rel="noopener">защите данных</a>. Правовые тексты на немецком языке. После выполнения заказа мы попросим Вас по электронной почте оставить отзыв. Вы можете в любое время возразить против этого, без расходов, кроме стоимости передачи по базовым тарифам.</p>
+    <p class="dlg-foot">Действуют наши <a href="agb.html" target="_blank" rel="noopener">условия (AGB)</a>. Информация о <a href="widerruf.html" target="_blank" rel="noopener">праве на отказ</a> и о <a href="datenschutz.html" target="_blank" rel="noopener">защите данных</a>. Правовые тексты на немецком языке.</p>
     <figure class="gw gw-row"><a href="img/gewaehrleistung-de.jpg" target="_blank" rel="noopener"><img src="img/gewaehrleistung-de-300.jpg" width="150" height="212" alt="Информация о законной гарантии, открыть для увеличения" loading="lazy" decoding="async"></a><figcaption>Законная гарантия на печатную фотокнигу. <a href="img/gewaehrleistung-de.jpg" target="_blank" rel="noopener">Увеличить</a></figcaption></figure>
     </div>
     </div>

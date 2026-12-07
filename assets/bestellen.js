@@ -43,6 +43,8 @@
   var val = function (x) { return x ? x.value.trim() : ''; };
   /* Einwilligung nach Art. 9 DSGVO, Text wie im Kästchen (ohne den Verweis) */
   var A9TXT = a9 ? (a9.parentNode.querySelector('.ck-txt') || a9.parentNode.querySelector('span')).firstChild.textContent.trim() : '';
+  /* Freiwillige Zustimmung zur Bewertungsmail (seit 07.12.2026). Bestellen geht auch ohne. Der Wortlaut geht als Nachweis mit. */
+  var bw = q('#chk-bw'), bwTxt = function () { var s = bw && bw.parentNode.querySelector('.ck-txt'); return s ? s.textContent.replace(/\s+/g, ' ').trim() : ''; };
   var withBook = function () { return !!(bk && bk.checked && cur && cur.bookUrl); };
   var sname = function () { return val(nm).replace(/\s+/g, ' '); };
   /* Nachnamen zählen: getrennt durch Komma, Semikolon, Schrägstrich, Plus, Und Zeichen oder das Wort und */
@@ -77,7 +79,7 @@
     var L = [T('Bestellnummer: ') + ono, T('Nachname der Familie: ') + sname(), T('E-Mail: ') + val(em), T('Sprache des Berichts: ') + T(BSPR[bericht()])];
     if (val(kn)) L.push(T('Das weiß ich schon: ') + val(kn));
     return T('Guten Tag, ich möchte {art} {name} ({preis}) bestellen und per Überweisung oder PayPal bezahlen.').replace('{art}', cur.art).replace('{name}', cur.name).replace('{preis}', cur.price) +
-      (withBook() ? T(' Zusätzlich hätte ich gern das gedruckte Fotobuch (29 €).') : '') + '\n\n' + L.join('\n') + '\n\n' + waive() + (A9TXT ? '\n\n' + A9TXT : '');
+      (withBook() ? T(' Zusätzlich hätte ich gern das gedruckte Fotobuch (29 €).') : '') + '\n\n' + L.join('\n') + '\n\n' + waive() + (A9TXT ? '\n\n' + A9TXT : '') + (bw && bw.checked ? '\n\n' + bwTxt() : '');
   }
   function mailto() { return 'mailto:edwin@wolgawurzeln.de?subject=' + encodeURIComponent(T('Bestellung ') + ono + ': ' + cur.name) + '&body=' + encodeURIComponent(msg()); }
   function setA(a, ok, href) { if (!a) return; a.setAttribute('aria-disabled', ok ? 'false' : 'true'); if (ok && href) a.setAttribute('href', href); else a.removeAttribute('href'); }
@@ -202,7 +204,8 @@
   function send(weg) {
     var D = window.WW_DIENST;
     if (!D || !D.an() || !window.fetch) return Promise.resolve({ st: 0, j: null });
-    var daten = { einwilligung: perLink ? 'ersteinschaetzung' : (a9 && a9.checked ? 'konfession-herkunft' : ''), nr: ono, paket: cur.key, name: sname(), namen: namen().length, email: val(em), wissen: val(kn), sprache: SPR, bericht: bericht(), fotobuch: withBook(), weg: weg, ref: ref(), seite: location.pathname.slice(0, 60) };
+    var daten = { einwilligung: perLink ? 'ersteinschaetzung' : (a9 && a9.checked ? 'konfession-herkunft' : ''), nr: ono, paket: cur.key, name: sname(), namen: namen().length, email: val(em), wissen: val(kn), sprache: SPR, bericht: bericht(), fotobuch: withBook(), weg: weg, ref: ref(), seite: location.pathname.slice(0, 60),
+      bewertung: bw && bw.checked ? 'ja' : 'nein', bewertung_fassung: bw ? bw.getAttribute('data-fassung') || '' : '', bewertung_text: bw && bw.checked ? bwTxt() : '' };
     return D.token().then(function (ts) { daten.ts = ts; return D.ruf('/auftrag', { body: daten }); }).catch(function () { return { st: 0, j: null }; });
   }
   function remember() { try { localStorage.setItem('ww_order', JSON.stringify({ no: ono, p: cur.key, book: withBook(), t: Date.now() })); } catch (e) {} }
@@ -235,7 +238,7 @@
     stufe = 1; versucht = false; perLink = false; bestellt = false; KICK2 = ''; autoFg = false;
     if (a9box) a9box.style.display = '';
     [w, a9].forEach(function (x) { var c = x && x.closest('.check'); if (c) c.classList.remove('miss'); });
-    w.checked = false; if (a9) a9.checked = false; if (bk) bk.checked = !!(b && b.hasAttribute('data-book') && cur.bookUrl);
+    w.checked = false; if (a9) a9.checked = false; if (bw) bw.checked = false; if (bk) bk.checked = !!(b && b.hasAttribute('data-book') && cur.bookUrl);
     /* Vorauswahl Überweisung (Edwin lieber, bleibt auf der Seite). Auf der englischen Seite Karte, weil Überweisungen aus den USA und Kanada teuer sind. */
     var zb = q('input[name="order-zahl"][value="' + (SPR === 'en' ? 'karte' : 'bank') + '"]'); if (zb) zb.checked = true;
     var fz = window.__fz && window.__fz.st ? window.__fz.st().name : '';
@@ -255,6 +258,7 @@
   [].forEach.call(od.querySelectorAll('input[name="order-zahl"]'), function (x) { x.addEventListener('change', function () { upd(); zm('dialog zahl ' + zahl()); }); });
   w.addEventListener('change', function () { zm('dialog sofort ' + (w.checked ? 'an' : 'aus')); });
   if (bk) bk.addEventListener('change', function () { zm('dialog fotobuch ' + (bk.checked ? 'an' : 'aus')); });
+  if (bw) bw.addEventListener('change', function () { zm('dialog bewertung ' + (bw.checked ? 'an' : 'aus')); });
   /* Dialog geschlossen, ohne zu bestellen: der Schritt, an dem jemand aussteigt */
   od.addEventListener('close', function () { if (cur && !bestellt && oform && !oform.hidden) zm('dialog zu schritt ' + stufe + ' ' + cur.key); });
   [nm, em].forEach(function (x) { if (x) x.addEventListener('input', upd); });
