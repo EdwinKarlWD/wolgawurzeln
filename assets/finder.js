@@ -362,6 +362,9 @@
     var a = analyseAll(), p = st.pdf;
     p.mail = (f.mail.value || '').trim(); p.notiz = f.notiz ? (f.notiz.value || '').trim() : ''; p.err = ''; p.errA9 = false;
     p.a9 = !!(f.einwilligung && f.einwilligung.checked);
+    /* Freiwillige Zustimmung zur Bewertungsmail (seit 07.12.2026). Senden geht auch ohne. Der Wortlaut geht als Nachweis mit. */
+    p.bw = !!(f.bewertung && f.bewertung.checked);
+    var bwTxt = p.bw ? f.bewertung.parentNode.querySelector('span').textContent.replace(/\s+/g, ' ').trim() : '';
     if (f.wunsch) st.want = f.wunsch.value;
     if (!/^[^\s@<>()",;:]+@[^\s@]+\.[A-Za-z]{2,}$/.test(p.mail)) { p.err = PDF_FEHLER.mail; render(); return; }
     if (f.einwilligung && !p.a9) { p.errA9 = true; render(); var cb = d.querySelector('.ez-a9 input'); if (cb) cb.focus(); return; }
@@ -369,7 +372,7 @@
     p.busy = true; render(); npLog('pdf');
     tsToken().then(function (token) {
       return fetch(EZ_API, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({
-        einwilligung: p.a9 ? 'konfession-herkunft' : '', namen: pdfNamen(a), region: st.reg, wunsch: st.want, email: p.mail, notiz: p.notiz, angaben: frAngaben().map(function (x) { return x[0] + ': ' + x[1]; }).join('. '), sid: SID, quelle: quelle(), page: location.pathname, ts: token
+        einwilligung: p.a9 ? 'konfession-herkunft' : '', bewertung: p.bw ? 'ja' : 'nein', bewertung_fassung: 'bw1-einschaetzung', bewertung_text: bwTxt, namen: pdfNamen(a), region: st.reg, wunsch: st.want, email: p.mail, notiz: p.notiz, angaben: frAngaben().map(function (x) { return x[0] + ': ' + x[1]; }).join('. '), sid: SID, quelle: quelle(), page: location.pathname, ts: token
       }) }).then(function (r) { return r.json().catch(function () { return { ok: false }; }); });
     }).then(function (j) {
       p.busy = false;
@@ -766,6 +769,7 @@
         '<input class="fz-hp" type="text" name="firma" tabindex="-1" autocomplete="off" aria-hidden="true"></div>' +
         '<label class="check ez-a9"><input type="checkbox" name="einwilligung" value="ja"' + (p.a9 ? ' checked' : '') + (p.errA9 ? ' aria-invalid="true"' : '') + '><span>Ich willige ausdrücklich ein, dass Angaben zu Konfession und Herkunft meiner Familie, auch zu lebenden Angehörigen, für meine Anfrage und meinen Auftrag verarbeitet werden. Ich kann das jederzeit widerrufen. <a href="datenschutz.html#recherche-konfession" target="_blank" rel="noopener">Mehr dazu</a></span></label>' +
         (p.errA9 ? '<p class="ez-err" role="alert">' + PDF_FEHLER.art9 + '</p>' : '') +
+        '<label class="check ez-bw"><input type="checkbox" name="bewertung" value="ja"' + (p.bw ? ' checked' : '') + '><span>Ja, nach meiner Anfrage oder einer späteren Lieferung möchte ich einmal per Mail die Gelegenheit bekommen, Wolgawurzeln ehrlich zu bewerten. <small class="ez-frei">freiwillig</small><small class="bw-klein">Das hilft uns, besser zu werden. Die Mail kann auch von Trustpilot kommen, dafür erhält Trustpilot Name, Mailadresse und Vorgangsnummer. Jederzeit widerrufbar.</small></span></label>' +
         '<div class="ez-bar"><button class="ez-btn" type="submit"' + (p.busy ? ' disabled' : '') + '>' + (p.busy ? 'Wird erstellt …' : 'Kostenlos zusenden') + '</button></div>' +
         '<ul class="ez-trust"><li>Kostenlos und unverbindlich</li><li>Persönliche Antwort</li><li>Keine Werbemails</li></ul>' +
         '<p class="ez-fine">' + SCHLOSS + '<span>Ihre Angaben nutzen wir nur für diese Einschätzung und unsere persönliche Antwort. <a href="datenschutz.html#ersteinschaetzung">Datenschutz</a></span></p></form>';
@@ -1040,7 +1044,7 @@
     if (e.target.id === 'fz-pn') st.pdf.notiz = e.target.value;
     if (e.target.id === 'fz-zn' && e.target.hasAttribute('aria-invalid')) e.target.removeAttribute('aria-invalid');
   });
-  out.addEventListener('change', function (e) { if (e.target.name === 'einwilligung' && e.target.closest('.ez-a9')) { st.pdf.a9 = e.target.checked; if (e.target.checked && st.pdf.errA9) { st.pdf.errA9 = false; var er = e.target.closest('form').querySelector('.ez-a9 + .ez-err'); if (er) er.remove(); e.target.removeAttribute('aria-invalid'); } } });
+  out.addEventListener('change', function (e) { if (e.target.name === 'bewertung' && e.target.closest('.ez-bw')) st.pdf.bw = e.target.checked; if (e.target.name === 'einwilligung' && e.target.closest('.ez-a9')) { st.pdf.a9 = e.target.checked; if (e.target.checked && st.pdf.errA9) { st.pdf.errA9 = false; var er = e.target.closest('form').querySelector('.ez-a9 + .ez-err'); if (er) er.remove(); e.target.removeAttribute('aria-invalid'); } } });
   /* Wer die Seite verlässt oder in die Mail App wechselt, nachdem er etwas angetippt hat: Stand einmal melden */
   w.addEventListener('pagehide', function () { if (offen && st.pdf && st.pdf.ziel) nachtragSenden(false, true); });
   d.addEventListener('visibilitychange', function () { if (d.visibilityState === 'hidden' && offen && st.pdf && st.pdf.ziel) nachtragSenden(false, true); });
