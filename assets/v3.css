@@ -2660,3 +2660,98 @@ details .xmas.an{margin:8px 0 4px}
 /* Freiwilliger Bewertungshaken (07.12.2026): Zusatz klein darunter */
 .check .bw-klein{display:block;margin-top:4px;font-size:.9em;line-height:1.45;font-weight:400;color:var(--ink-3)}
 .ez-bw .ez-frei{margin-left:4px;font-size:.9em;font-weight:400;color:var(--ink-3);white-space:nowrap}
+
+/* Kundenstimmen und Trustpilot Link (Facelift 12/2026) */
+.stimmen-sec{border-top:1px solid var(--line)}
+.st-kopf .tp-feld{margin-top:16px}
+.stimmen{display:flex;gap:24px;align-items:stretch;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-bottom:8px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.stimmen.st-js{padding-bottom:0;scrollbar-width:none}
+.stimmen.st-js::-webkit-scrollbar{display:none}
+.stimmen:focus-visible{outline:2px solid var(--navy);outline-offset:6px}
+.stimme{flex:0 0 calc((100% - 48px) / 2.42);display:flex;flex-direction:column;margin:0;padding:30px 34px 26px;background:var(--card);border:1px solid var(--line);color:var(--ink);scroll-snap-align:start}
+.stimme::before{content:'\00BB';display:block;height:26px;margin-bottom:14px;font:400 54px/.42 var(--serif);color:var(--navy)}
+html:lang(en) .stimme::before{content:'\201C';font-size:76px;line-height:.82}
+html:lang(ru) .stimme::before{content:'\00AB'}
+.stimme blockquote{flex:1;margin:0;padding-bottom:26px}
+.stimme blockquote p{font:400 19.5px/1.52 var(--serif);color:var(--ink)}
+.stimme blockquote p+p{margin-top:14px}
+@media (min-width:881px){.stimme.etappen{flex-basis:calc((100% - 48px) / 2.42 * 1.72)}.stimme.etappen blockquote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 30px;align-content:start}.stimme.etappen blockquote p+p{margin-top:0;padding-left:30px;border-left:1px solid var(--line)}.stimme.etappen .st-zeit{margin-bottom:10px}}
+.stimme.kurz blockquote{display:flex;flex-direction:column;justify-content:center}
+.stimme.kurz blockquote p{font-size:27px;line-height:1.34;letter-spacing:-.008em}
+.stimme .st-zeit{display:block;margin-bottom:3px;font:600 12.5px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--seal)}
+.stimme figcaption{padding-top:16px;border-top:1px solid var(--line);font-size:15px;line-height:1.45;color:var(--ink-3)}
+.stimme figcaption b{display:block;margin-bottom:3px;font:600 12.5px/1.35 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--seal)}
+@media (min-width:881px){.stimmen.st-js{-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--st-l,0px),#000 calc(100% - var(--st-r,72px)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--st-l,0px),#000 calc(100% - var(--st-r,72px)),transparent)}.stimmen.st-end{--st-l:72px;--st-r:0px}}
+.st-leiste{display:flex;align-items:center;gap:28px;margin-top:30px}
+.st-leiste[hidden],.st-leiste.st-ganz{display:none}
+.st-lauf{position:relative;flex:1;height:1px;background:var(--line)}
+.st-lauf i{position:absolute;left:0;top:-1px;width:30%;height:3px;background:var(--navy)}
+.st-nav{display:flex;gap:10px}
+.st-btn{display:grid;place-items:center;width:48px;height:48px;padding:0;background:transparent;border:1px solid var(--navy);border-radius:0;color:var(--navy);cursor:pointer;transition:background .2s,color .2s,opacity .2s}
+.st-btn svg{width:20px;height:20px}
+.st-btn:focus-visible{background:var(--navy);color:var(--card);outline:0}
+.st-btn[disabled]{opacity:.25;cursor:default}
+.stimmen-fuss{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 48px;align-items:center;margin-top:34px}
+@media (max-width:880px){.stimmen{gap:14px;margin-inline:calc(var(--gut) * -1);padding-inline:var(--gut);scroll-padding-inline:var(--gut)}.stimme{flex-basis:84%;padding:24px 24px 22px}.stimme blockquote p{font-size:18.5px}.stimme.kurz blockquote p{font-size:23px}.st-nav{display:none}.st-leiste{margin-top:22px}}
+.stimmen-fuss p{max-width:48em;font-size:15.5px;line-height:1.5;color:var(--ink-3)}
+.stimmen-fuss a.tl{font-size:17px;font-weight:600}
+@media (max-width:880px){.stimmen-fuss{grid-template-columns:1fr}}
+html.m2 main>.stimmen-sec{order:2}
+.ls-stimme{margin:26px 0 24px}
+.ls-stimme blockquote{padding-left:20px;border-left:2px solid var(--seal)}
+.ls-stimme blockquote p{font:italic 400 19px/1.5 var(--serif);color:var(--ink-2)}
+.ls-stimme figcaption{margin-top:8px;padding-left:22px;font-size:15px;line-height:1.45;color:var(--ink-3)}
+.ls-stimme figcaption a{color:inherit}
+.ls-dark .ls-stimme blockquote{border-left-color:var(--ls-gold)}
+.ls-dark .ls-stimme blockquote p{color:#F6F2EB}
+.ls-dark .ls-stimme figcaption{color:#A9BCD8}
+.stimmen-hinweis{max-width:52em;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:15.5px;line-height:1.55;color:var(--ink-2)}
+.stimmen-hinweis a.tl{margin-left:6px}
+/* Trustpilot Feld in der Probezeit (bis 23.12.2026) */
+.tp-feld{width:420px;min-height:24px}
+@media (max-width:880px){.stimmen-fuss{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:470px){.stimmen-fuss,.st-kopf,.ls-gen .wrap{overflow:hidden}.tp-feld{width:380px;transform:scale(.86);transform-origin:left center}}
+.stimmen-hinweis+.tp-feld{margin-top:14px}
+/* Fassung 2, 11.12.2026: heller Grund, Bewertungsbitte, Trustpilot im Feld der Ersteinschaetzung */
+.stimmen-sec{border-top:0;background:var(--mist)}
+html.m2 main>.stimmen-sec{order:1}
+@media (hover:hover){.st-btn:hover:not([disabled]){background:var(--navy);color:var(--card)}}
+.st-btn:hover:not([disabled]){outline:0}
+.stimmen-fuss{grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:22px 56px;margin-top:36px}
+.st-bitte{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:flex-start;gap:12px;max-width:340px}
+.stimmen-fuss .st-frage{max-width:none;font:600 20px/1.3 var(--serif);color:var(--ink)}
+.stimmen-fuss .st-hinweis{grid-column:1;grid-row:1;max-width:46em;font-size:14.5px;line-height:1.55;color:var(--ink-3)}
+.st-bewerten{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 20px;border:1px solid var(--navy);border-radius:0;background:transparent;color:var(--navy);font:600 15.5px/1.2 var(--sans);text-decoration:none;transition:background .2s,color .2s}
+.st-bewerten svg{width:18px;height:18px;flex:none}
+@media (hover:hover){.st-bewerten:hover{background:var(--navy);color:var(--card)}}
+.st-bewerten:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+@media (max-width:880px){.stimmen-fuss{grid-template-columns:minmax(0,1fr);gap:22px}.st-bitte,.st-hinweis{grid-column:1;grid-row:auto;max-width:none}.st-bewerten{width:100%;justify-content:space-between}}
+.fz-usp.mit-tp{margin-bottom:0}
+.fz-trust{display:flex;justify-content:center;margin:0 -16px -12px;padding:8px 10px 9px;border-top:1px solid rgba(201,168,76,.3);background:rgba(5,14,34,.45);overflow:hidden}
+.fz-trust .tp-feld{flex:none;width:420px;text-align:center;transform-origin:center}
+.fz-trust a{font:500 13px/24px var(--sans);color:rgba(246,242,235,.9)}
+.fz.has-res .fz-trust{display:none}
+.ruhig .fz-trust{margin-top:12px}
+@media (max-width:880px){.fz-usp.mit-tp{margin-bottom:0}.fz-trust{margin:0 -12px -10px;padding:6px 4px 7px}}
+.erfahrung{max-width:var(--wrap);margin:0 auto;padding:8px var(--gut) clamp(48px,6vw,80px)}
+.erf-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 40px;align-items:center;padding:26px 30px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--navy)}
+.erf-t{font:600 21px/1.3 var(--serif);color:var(--ink)}
+.erf-s{grid-column:1;font-size:16px;line-height:1.5;color:var(--ink-2)}
+.erf-in .st-bewerten{grid-column:2;grid-row:1 / span 2}
+@media (max-width:880px){.erf-in{grid-template-columns:minmax(0,1fr);padding:22px 20px}.erf-in .st-bewerten{grid-column:1;grid-row:auto;margin-top:10px;width:100%;justify-content:space-between}}
+/* Fassung 2b */
+@media (max-width:880px){.stimmen{align-items:flex-start}.st-kopf .tp-feld{display:none}.stimme blockquote p{font-size:17.5px;line-height:1.5}.stimme.kurz blockquote p{font-size:22px}.stimmen-fuss .st-frage{font-size:19px}}
+/* Fassung 3, 11.12.2026: Kundenstimme im ersten Bild, lange Stimmen am Handy gekuerzt */
+/* Stimme im Feld der Ersteinschaetzung: wechselt, klein und ruhig (Fassung 3b) */
+.fz-stimme{display:grid;margin:10px 4px 0;color:inherit;text-decoration:none}
+.fz-st{grid-area:1/1;align-self:center;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 9px;text-align:center;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
+.fz-st.on{opacity:1;visibility:visible;transition:opacity .45s ease .45s,visibility 0s linear .45s}
+.fz-stimme.st-sofort .fz-st{transition:none}
+.fz-st-z{font:italic 400 14.5px/1.45 var(--serif);color:rgba(246,242,235,.84)}
+.fz-st-q{font:400 12px/1.45 var(--sans);color:rgba(246,242,235,.6)}
+@media (hover:hover){.fz-stimme:hover .fz-st-z{text-decoration:underline;text-decoration-color:rgba(246,242,235,.35);text-underline-offset:3px}}
+.fz-stimme:focus-visible{outline:1px solid rgba(237,208,112,.8);outline-offset:4px}
+.fz.has-res .fz-stimme{display:none}
+.st-mehr{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;margin:0 0 8px;padding:0;border:0;border-radius:0;background:none;color:var(--navy);font:600 15px/1.2 var(--sans);text-decoration:underline;text-decoration-color:rgba(15,35,66,.35);text-underline-offset:3px;cursor:pointer}
+.st-mehr:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+@media (max-width:880px){.stimmen.st-js{align-items:stretch;--st-max:224px}.stimmen.st-js .stimme figcaption{margin-top:auto}.stimme.st-lang blockquote{flex:0 0 auto;padding-bottom:6px}.stimme.st-lang:not(.st-offen) blockquote{max-height:var(--st-max);padding-bottom:0;overflow:hidden;-webkit-mask-image:linear-gradient(#000 calc(100% - 46px),transparent);mask-image:linear-gradient(#000 calc(100% - 46px),transparent)}}
