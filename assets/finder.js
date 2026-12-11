@@ -588,19 +588,20 @@
      Die Einzelheiten stehen als Deutung bei den Antworten. Vorsichtig formuliert, ohne Kolonie, bei unbekannter Region ohne Gebiet. */
   function einordnung(a) {
     if (!frAktiv() || !st.fr.fertig || a.kind !== 'de' || a.russian) return null;
-    var k = st.know, f = st.fr, s = [], offen = st.reg === 'unklar', stark = k.ort || k.doku, etwas = stark || k.jahre || k.fotos || (f.land && f.land !== 'sonst') || (f.konf && f.konf !== 'unklar');
+    var k = st.know, f = st.fr, s = [], z = [], offen = st.reg === 'unklar', stark = k.ort || k.doku, etwas = stark || k.jahre || k.fotos || (f.land && f.land !== 'sonst') || (f.konf && f.konf !== 'unklar');
     var h = offen ? (stark ? 'Ein guter Ausgangspunkt' : 'Das lässt sich klären') : (stark ? 'Sehr gute Voraussetzungen' : 'Gute Voraussetzungen');
-    if (!etwas) s.push('Auch ohne weitere Angaben ist die Spur selten verloren.');
+    if (!etwas) { s.push('Auch ohne weitere Angaben ist die Spur selten verloren.'); z.push(s[s.length - 1]); }
     /* Bei Herkunft von der Wolga führt die Zahl aus den Ansiedlungslisten zum Herkunftsbericht. Die Kolonie selbst steht nie hier.
        Bei anderer oder offener Region sagt die Zahl nichts über die Familie, dort bleibt der allgemeine Satz. */
     var n = st.names.length, lz = st.reg === 'wolga' && a.pleve && a.plz ? a.plz : 0;
-    if (n <= 1 && st.reg === 'wolga' && a.selten) s.push('Der Name kommt in den Ansiedlungslisten nur vereinzelt vor. Für die Zuordnung ist das ein Vorteil. In welcher Kolonie die Familie lebte, zeigt ein Herkunftsbericht.');
-    else if (n <= 1 && lz > 1) s.push('In den Ansiedlungslisten stehen ' + lz + ' Haushalte mit diesem Namen. In welchen Kolonien, zeigt ein Herkunftsbericht.');
+    if (n <= 1 && st.reg === 'wolga' && a.selten) { z.push('Der Name kommt in den Ansiedlungslisten nur vereinzelt vor. Für die Zuordnung ist das ein Vorteil.'); s.push(z[z.length - 1] + ' In welcher Kolonie die Familie lebte, zeigt ein Herkunftsbericht.'); }
+    else if (n <= 1 && lz > 1) { z.push('In den Ansiedlungslisten stehen ' + lz + ' Haushalte mit diesem Namen.'); s.push(z[z.length - 1] + ' In welchen Kolonien, zeigt ein Herkunftsbericht.'); }
     else if (n <= 1) s.push('Woher die Familie kam, ist die Frage, der ein Herkunftsbericht nachgeht.');
     else if (n <= 4) s.push('Woher die einzelnen Linien kamen, ist die Frage, der eine Familiengeschichte nachgeht.');
     /* Wer Urkunden hat, kann auch nach einzelnen Vorfahren fragen */
     if (n <= 1 && k.doku) s.push('Mit den Urkunden lassen sich auch einzelne Vorfahren mit Namen und Daten suchen, das leistet eine Einzelfallrecherche.');
-    return { c: 'good', h: h, p: s.join(' '), voll: true };
+    /* kurz: dieselben Saetze ohne Hinweis auf Herkunftsbericht, Familiengeschichte oder Einzelfallrecherche, fuer die Mailseite (11.12.2026) */
+    return { c: 'good', h: h, p: s.join(' '), kurz: z.join(' '), voll: true };
   }
 
   function oneLine(x) {
@@ -691,7 +692,7 @@
     st.names = st.names.concat(neu); st.name = st.names.join(', ');
     if (!st.want || st.want === 'hb' || st.want === 'fg') st.want = st.names.length > 4 ? 'ez' : 'fg';
     npLog('wunsch'); render();
-    var h = out.querySelector('.ez-card'); if (h) try { h.scrollIntoView({ block: 'start' }); } catch (e) {}
+    var h = out.querySelector('.ez-status-oben, .ez-card'); if (h) try { h.scrollIntoView({ block: 'start' }); } catch (e) {}
   }
   /* Erster Befund: Name, Schreibweisen und der Vermerk aus den Ansiedlungslisten */
   function befundHTML(a) {
@@ -747,34 +748,43 @@
     if (TS_KEY) t.push('<a href="' + waLink(a, 'Frage zu meiner Familie') + '">Lieber erst eine Frage stellen</a>');
     return t.length ? '<p class="ez-foot">' + t.join('<br>') + '</p>' : '';
   }
+  /* Mailseite, Fassung 1 vom 11.12.2026. Seit 23.11. schickten hier 39 % ab, die übrigen lasen im Mittel 46 Sekunden und gingen
+     (Marketing/Besucherauswertung im Vault). Darum zuerst Frage, Mailfeld und Knopf, daneben ein echtes Muster des PDF.
+     Die Blöcke stehen auf ruhigen Streifen in zwei Tönen (Edwin: „leicht blau/weiß/leicht blau“), damit kein großer Textblock entsteht.
+     Einwilligung und Bewertungshaken sind wortgleich. Die Angaben mit Deutung bleiben vollständig, eingeklappt unter dem Formular.
+     Der Hinweis auf Herkunftsbericht und Familiengeschichte steht hier nicht mehr, gekauft wird auf der Schlussseite. */
   function mailHTML(a) {
     var p = st.pdf, v = einordnung(a) || verdict(a), r = REG[st.reg], haupt;
     var deutsch = (a.all || [a]).some(function (x) { return !(x.russian || x.kind === 'ru'); });
-    /* Angaben mit Deutung bleiben (Inhalt), ruhiger wird es über die Gestaltung: keine Linien, kein Kasten (23.11.2026) */
-    var karte = '<section class="ez-card" aria-label="Ihre Angaben"><dl class="ez-kv oben"><div><dt>Name</dt><dd>' + esc(st.name) + '</dd></div>' +
+    var satz = v ? (v.voll ? (v.kurz != null ? v.kurz : v.p) : v.c === 'good' ? v.p.split('. ')[0].replace(/\.?$/, '.') : v.p) : '';
+    var status = v ? '<p class="ez-status ez-status-oben">' + (v.c === 'good' ? HAKEN : '') + '<span><b>' + v.h + '.</b>' + (satz ? ' ' + satz : '') + '</span></p>' : '';
+    var angaben = '<details class="ez-more ez-angaben"><summary data-z="ihre angaben"><span>Ihre Angaben<small>' + esc(st.name) + ' · ' + (st.reg === 'unklar' ? 'Region noch offen' : r.t) + '</small></span></summary>' +
+      '<dl class="ez-kv oben"><div><dt>Name</dt><dd>' + esc(st.name) + '</dd></div>' +
       '<div class="mit"><dt>Region</dt><dd>' + (st.reg === 'unklar' ? 'noch offen' : r.t) + '<button type="button" class="ez-link" data-ez-back>Ändern</button></dd><dd class="ez-deut">' + r.src + '</dd></div>' +
-      (frAktiv() ? frAngaben().map(function (x) { return '<div class="' + (x[1].length > 30 ? 'lang' : 'mit') + '"><dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd>' + (x[2] ? '<dd class="ez-deut">' + x[2] + '</dd>' : '') + '</div>'; }).join('') : '') + '</dl>' +
-      (v ? '<p class="ez-status">' + (v.c === 'good' ? HAKEN : '') + '<span><b>' + v.h + '.</b> ' + (v.voll ? v.p : v.c === 'good' ? v.p.split('. ')[0].replace(/\.?$/, '.') : v.p) + '</span></p>' : '') + mehrHTML(a) + '</section>';
+      (frAktiv() ? frAngaben().map(function (x) { return '<div class="' + (x[1].length > 30 ? 'lang' : 'mit') + '"><dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd>' + (x[2] ? '<dd class="ez-deut">' + x[2] + '</dd>' : '') + '</div>'; }).join('') : '') + '</dl></details>';
     if (!TS_KEY) {
       haupt = '<h2 class="ez-q">Ihre Ersteinschätzung per Nachricht</h2><div class="ez-card"><p class="ez-help first">Schicken Sie uns Ihre Angaben, Wolgawurzeln antwortet Ihnen persönlich.</p>' +
         '<a class="ez-btn" href="' + waLink(a, 'Ersteinschätzung zu meinem Namen') + '">Anfrage stellen</a>' +
         '<a class="ez-btn line" href="' + mailLink(a, 'ich möchte eine Ersteinschätzung zu meinem Namen', 'Ersteinschätzung: ' + st.name) + '">Per Mail anfragen</a></div>';
     } else {
       haupt = '<h2 class="ez-q">Wohin dürfen wir Ihre Ersteinschätzung senden?</h2>' +
-        '<form class="ez-form fz-pdf-f" novalidate><div class="ez-card">' +
+        '<form class="ez-form fz-pdf-f ez-streifen" novalidate><div class="ez-band ez-blau">' +
+        '<div class="ez-pdfz"><figure class="ez-muster"><img src="img/ersteinschaetzung-muster.webp" width="192" height="272" alt="Beispiel einer Ersteinschätzung als PDF" decoding="async"><figcaption>Beispiel</figcaption></figure>' +
+        '<p class="ez-help">Ihre Ersteinschätzung als PDF, mit Karte, ' + (deutsch ? 'Schreibweisen' : 'einer Einordnung des Namens') + ' und Quellenlage zu ' + (st.names.length > 1 ? 'Ihren Namen' : 'Ihrem Namen') + '. Sie kommt in wenigen Minuten per Mail, danach meldet sich Wolgawurzeln persönlich bei Ihnen.</p></div>' +
         '<label class="ez-lab" for="fz-pm">Mailadresse</label><input id="fz-pm" type="email" name="mail" autocomplete="email" inputmode="email" enterkeyhint="send" value="' + esc(p.mail || '') + '"' + (p.err ? ' aria-invalid="true" aria-describedby="ez-err"' : '') + '>' +
         (p.err ? '<p class="ez-err" id="ez-err" role="alert">' + p.err + '</p>' : '') +
-        '<p class="ez-help">Sie erhalten ein PDF mit Karte, ' + (deutsch ? 'Schreibweisen' : 'einer Einordnung des Namens') + ' und Quellenlage. Danach meldet sich Wolgawurzeln persönlich bei Ihnen.</p>' +
-        /* „Angaben zur Familie hinzufügen“ (Wunsch und Notiz) ist seit 23.11.2026 auf der Schlussseite: zugeklappt nutzten es 11 von 134 */
         '<input class="fz-hp" type="text" name="firma" tabindex="-1" autocomplete="off" aria-hidden="true"></div>' +
+        '<div class="ez-band ez-weiss">' +
         '<label class="check ez-a9"><input type="checkbox" name="einwilligung" value="ja"' + (p.a9 ? ' checked' : '') + (p.errA9 ? ' aria-invalid="true"' : '') + '><span>Ich willige ausdrücklich ein, dass Angaben zu Konfession und Herkunft meiner Familie, auch zu lebenden Angehörigen, für meine Anfrage und meinen Auftrag verarbeitet werden. Ich kann das jederzeit widerrufen. <a href="datenschutz.html#recherche-konfession" target="_blank" rel="noopener">Mehr dazu</a></span></label>' +
         (p.errA9 ? '<p class="ez-err" role="alert">' + PDF_FEHLER.art9 + '</p>' : '') +
+        '</div><div class="ez-band ez-blau">' +
         '<label class="check ez-bw"><input type="checkbox" name="bewertung" value="ja"' + (p.bw ? ' checked' : '') + '><span>Ja, nach meiner Anfrage oder einer späteren Lieferung möchte ich einmal per Mail die Gelegenheit bekommen, Wolgawurzeln ehrlich zu bewerten. <small class="ez-frei">freiwillig</small><small class="bw-klein">Das hilft uns, besser zu werden. Die Mail kann auch von Trustpilot kommen, dafür erhält Trustpilot Name, Mailadresse und Vorgangsnummer. Jederzeit widerrufbar.</small></span></label>' +
-        '<div class="ez-bar"><button class="ez-btn" type="submit"' + (p.busy ? ' disabled' : '') + '>' + (p.busy ? 'Wird erstellt …' : 'Kostenlos zusenden') + '</button></div>' +
+        '</div>' +
+        '<div class="ez-bar"><button class="ez-btn" type="submit"' + (p.busy ? ' disabled' : '') + '>' + (p.busy ? 'Wird erstellt …' : 'PDF kostenlos zusenden') + '</button></div>' +
         '<ul class="ez-trust"><li>Kostenlos und unverbindlich</li><li>Persönliche Antwort</li><li>Keine Werbemails</li></ul>' +
         '<p class="ez-fine">' + SCHLOSS + '<span>Ihre Angaben nutzen wir nur für diese Einschätzung und unsere persönliche Antwort. <a href="datenschutz.html#ersteinschaetzung">Datenschutz</a></span></p></form>';
     }
-    return '<div class="ez">' + kopf(3) + '<div class="ez-body">' + karte + haupt + '<div class="fz-altwrap">' + altHTML(a) + '</div></div></div>';
+    return '<div class="ez">' + kopf(3) + '<div class="ez-body">' + status + haupt + angaben + mehrHTML(a) + '<div class="fz-altwrap">' + altHTML(a) + '</div></div></div>';
   }
   /* Schlussseite: Wer nicht auf die persönliche Antwort warten möchte, kann gleich beauftragen (Edwin, 23.11.2026).
      Bis dahin gab es im ganzen Fenster nur den leisen Textlink unter dem Mailformular (2 Klicks in 460 Sitzungen).

@@ -2755,3 +2755,20 @@ html.m2 main>.stimmen-sec{order:1}
 .st-mehr{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;margin:0 0 8px;padding:0;border:0;border-radius:0;background:none;color:var(--navy);font:600 15px/1.2 var(--sans);text-decoration:underline;text-decoration-color:rgba(15,35,66,.35);text-underline-offset:3px;cursor:pointer}
 .st-mehr:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
 @media (max-width:880px){.stimmen.st-js{align-items:stretch;--st-max:224px}.stimmen.st-js .stimme figcaption{margin-top:auto}.stimme.st-lang blockquote{flex:0 0 auto;padding-bottom:6px}.stimme.st-lang:not(.st-offen) blockquote{max-height:var(--st-max);padding-bottom:0;overflow:hidden;-webkit-mask-image:linear-gradient(#000 calc(100% - 46px),transparent);mask-image:linear-gradient(#000 calc(100% - 46px),transparent)}}
+/* Mailseite der Ersteinschaetzung, Fassung 1 (11.12.2026): Formular zuerst, Bloecke auf Streifen in zwei ruhigen Toenen, Muster des PDF */
+.ez-status-oben{margin:2px 2px 0;scroll-margin-top:72px}
+.ez-streifen .ez-band{padding:16px 16px 17px}
+.ez-streifen .ez-blau{background:#E8EEF5}
+.ez-streifen .ez-weiss{background:#FFFDF9}
+.ez-streifen .ez-band>.check{margin:0}
+.ez-streifen .ez-band .ez-err{margin:10px 0 0}
+.ez-pdfz{display:flex;align-items:flex-start;gap:14px;margin:0 0 14px}
+.ez-muster{flex:none;width:72px;margin:0}
+.ez-muster img{display:block;width:100%;height:auto;border:1px solid rgba(15,35,66,.16);box-shadow:0 1px 3px rgba(15,35,66,.16)}
+.ez-muster figcaption{margin-top:5px;font:400 12.5px/1.2 var(--sans);color:var(--i2);text-align:center}
+.ez-pdfz .ez-help{margin:0}
+.ez-streifen .ez-bar{margin-top:16px}
+.ez-angaben{margin-top:22px}
+.ez-angaben .ez-kv.oben{margin-top:0}
+.ez-mehr-r .ez-btn{flex:none;width:auto;min-height:54px;margin-top:0;padding:0 16px;font-size:16px}
+@media (min-width:881px){.ez-muster{width:84px}}
