@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script src="assets/fehler.js"></script>
-<link rel="stylesheet" href="assets/v3.css?v=20261211b">
+<link rel="stylesheet" href="assets/v3.css?v=20261222a">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"OfferCatalog","name":"Leistungen und Honorare","url":"https://wolgawurzeln.de/leistungen.html","itemListElement":[{"@type":"Offer","name":"Herkunftsbericht","price":"49.00","priceCurrency":"EUR"},{"@type":"Offer","name":"Familiengeschichte","price":"89.00","priceCurrency":"EUR"},{"@type":"Offer","name":"Einzelfallrecherche, drei Stunden einschließlich Bericht","price":"149.00","priceCurrency":"EUR"},{"@type":"Offer","name":"Weitere Recherchestunde","priceSpecification":{"@type":"UnitPriceSpecification","price":"50.00","priceCurrency":"EUR","unitText":"Stunde"}}],"provider":{"@id":"https://wolgawurzeln.de/#org"}}]}</script>
 <!-- Trustpilot Feld nur in der Plus Probezeit, laedt ab 24.12.2026 nicht mehr, danach entfernen --><script>if(Date.now()<Date.parse("2026-12-24T00:00:00+01:00")){var tp=document.createElement("script");tp.src="https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js";tp.async=true;document.head.appendChild(tp)}</script>
 </head>
@@ -36,6 +36,7 @@
     <a class="brand" href="index.html" aria-label="Wolgawurzeln, zur Startseite"><img src="img/wappen-120.png" alt="" width="34" height="33"><span><b>Wolgawurzeln</b><small>Portal für russlanddeutsche Familiengeschichte</small></span></a>
     <nav class="nav" aria-label="Hauptnavigation">
       <a href="wissen/index.html">Wissen</a>
+      <a href="buch.html">Buch</a>
       <a href="leistungen.html" aria-current="page">Leistungen</a>
       <a href="arbeitsweise.html">Arbeitsweise</a>
       <a href="ueber.html">Über Wolgawurzeln</a>
@@ -50,6 +51,7 @@
 </header>
 <nav class="mnav" id="mnav" aria-label="Menü" hidden>
   <a href="wissen/index.html">Wissen</a>
+  <a href="buch.html">Buch</a>
   <a href="wissen/kolonien.html">Kolonieverzeichnis</a>
   <a href="leistungen.html">Leistungen und Honorare</a>
   <a href="arbeitsweise.html">Arbeitsweise</a>
@@ -328,6 +330,7 @@
         <li><a href="wissen/namen-in-russischen-akten.html">Namen in russischen Akten</a></li>
         <li><a href="wissen/kolonien.html">Kolonieverzeichnis</a></li>
         <li><a href="wissen/lexikon.html">Lexikon</a></li>
+        <li><a href="buch.html">Buch „1766 und zurück“</a></li>
       </ul></div>
       <div><h2>Forschung</h2><ul>
         <li><a href="leistungen.html">Leistungen und Honorare</a></li>
@@ -379,7 +382,7 @@
     </div>
     <fieldset class="dlg-zahl"><legend>Bezahlen</legend>
       <label class="zw"><input type="radio" name="order-zahl" value="bank" checked><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d="M3 9.5 12 4l9 5.5Z"/><path d="M5.5 10.5v6.5M10 10.5v6.5M14 10.5v6.5M18.5 10.5v6.5M3 19.5h18"/></svg><span><b>Überweisung oder PayPal</b><small>Die Zahlungsdaten kommen sofort per Mail.</small></span></label>
-      <label class="zw"><input type="radio" name="order-zahl" value="karte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M2.5 5.5h19v13h-19Z"/><path d="M2.5 9.5h19M6 15h4"/></svg><span><b>Karte, Klarna und mehr</b><small>Auf der gesicherten Bezahlseite von Stripe.</small></span></label>
+      <label class="zw"><input type="radio" name="order-zahl" value="karte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M2.5 5.5h19v13h-19Z"/><path d="M2.5 9.5h19M6 15h4"/></svg><span><b>Karte, Klarna und mehr</b><small>Auch Amazon Pay, eps, Bancontact, Satispay und MB WAY. Auf der gesicherten Bezahlseite von Stripe.</small></span></label>
     </fieldset>
     <label class="check ck ck-s"><input type="checkbox" id="chk-waiver"><span class="ck-txt"><b>Sofort beginnen.</b> <span class="ck-w">Ich verlange ausdrücklich, dass die Recherche schon vor Ablauf der Widerrufsfrist beginnt. Mir ist bekannt, dass mein Widerrufsrecht erlischt, sobald die Leistung vollständig erbracht ist.</span></span></label>
     <label class="check ck ck-s check-bw"><input type="checkbox" id="chk-bw" data-fassung="bw1-bestellung"><span class="ck-txt">Ja, nach der Lieferung möchte ich einmal per Mail die Gelegenheit bekommen, Wolgawurzeln ehrlich zu bewerten. <small class="bw-klein">Das hilft uns, besser zu werden. Die Mail kann auch von Trustpilot kommen, dafür erhält Trustpilot Name, Mailadresse und Vorgangsnummer. Jederzeit widerrufbar.</small></span></label>
