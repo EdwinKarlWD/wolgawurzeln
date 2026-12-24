@@ -13,6 +13,8 @@ main.ls{--bu-ueber:150px}
 .bu-stand b{font-weight:650;color:#fff}
 .bu-kauf{display:inline-block;margin-top:14px;padding:12px 24px;background:var(--on);border:1px solid var(--on);color:var(--navy);font-weight:650;text-decoration:none}
 .bu-kauf:hover{background:transparent;color:#fff}
+.bu-kauf-d{margin-top:18px;background:var(--navy);border-color:var(--navy);color:#fff}
+.bu-kauf-d:hover{background:transparent;color:var(--navy)}
 .bu-oben{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
 .bu-seite{padding-top:calc(var(--bu-ueber) - clamp(56px,7vw,100px) + 44px)}
 .bu-zitat{margin:0;padding:0 0 0 20px;border-left:3px solid var(--navy)}
@@ -80,9 +82,9 @@ main.ls{--bu-ueber:0px}
 .bu-kopf h1{order:1}
 .bu-unter{order:2}
 .bu-kopf .lead{order:3}
-.bu-kopf-bild{order:4;margin:28px 0 0}
+.bu-kopf-bild{order:5;margin:28px 0 0}
 .bu-umschlag{width:min(66%,270px);margin-inline:auto}
-.bu-stand{order:5;margin-top:28px}
+.bu-stand{order:4;margin-top:24px}
 .bu-seite{order:3;padding-top:0}
 .bu-blatt{justify-self:start;max-width:420px}
 }
